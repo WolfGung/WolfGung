@@ -12,7 +12,7 @@ Senior SDET: I build test automation for web applications and APIs, and fix test
 | [Accessibility-Test-Automation-Framework](https://github.com/WolfGung/Accessibility-Test-Automation-Framework) | An axe-core scan and keyboard-only checks against a shop in an accessible and a deliberately broken mode, every finding mapped to a WCAG criterion | [Findings and report](https://wolfgung.github.io/Accessibility-Test-Automation-Framework/) |
 | [LLM-Evaluation-Framework](https://github.com/WolfGung/LLM-Evaluation-Framework) | A RAG support assistant and ticket triage evaluated in layers, with an LLM judge measured against human labels and a regression gate in CI | [Results and report](https://wolfgung.github.io/LLM-Evaluation-Framework/) |
 | [Load-Testing-Automation-Framework](https://github.com/WolfGung/Load-Testing-Automation-Framework) | Python and Locust API load tests that identify a catalogue bottleneck and measure its repair under the same workload | [Measurements and report](https://wolfgung.github.io/Load-Testing-Automation-Framework/) |
-| [harness_presentation](https://github.com/WolfGung/harness_presentation) | A Python agentic harness with a Goal → Plan → Act → Verify → Replan loop, dynamic plan revision on pytest failures, and a live TUI dashboard | [CI runs and artifacts](https://github.com/WolfGung/harness_presentation/actions) |
+| [Harness-Presentation](https://github.com/WolfGung/harness_presentation) | A Python agentic harness with a Goal → Plan → Act → Verify → Replan loop, dynamic plan revision on pytest failures, and a live TUI dashboard | [CI runs and artifacts](https://github.com/WolfGung/harness_presentation/actions) |
 
 - **Test automation from scratch:** API, browser and end-to-end suites that run in CI on every push.
 - **Fixing what already exists:** flaky tests, slow runs, and suites that need a restart between runs.
@@ -25,9 +25,11 @@ Senior SDET: I build test automation for web applications and APIs, and fix test
 
 ## Stack
 
-Python, pytest, Playwright, Selenium, httpx, Locust, API load testing, REST API testing, OpenAPI, Postman, axe-core, WCAG 2.1, LLM evaluation (RAG, LLM-as-a-judge), agentic workflows, OpenRouter, Pydantic, Rich, SQLAlchemy, FastAPI, Docker, GitHub Actions, GitLab CI, Allure.
+## Stack
 
-Seven years in test automation, mostly in FinTech and payments, e-commerce and marketplaces, cybersecurity, and telecom and VoIP products.
+Python, pytest, Playwright, Selenium, httpx, Locust, API load testing, REST API testing, OpenAPI, Postman, axe-core, WCAG 2.1, LLM evaluation (RAG, LLM-as-a-judge), agentic workflows, OpenAI SDK, OpenRouter, structured outputs, Pydantic, Rich, SQLAlchemy, FastAPI, Docker, GitHub Actions, GitLab CI, Allure.
+
+Eight years in test automation, mostly in FinTech and payments, e-commerce and marketplaces, cybersecurity, and telecom and VoIP products.
 
 ## Selected work
 
@@ -46,3 +48,5 @@ Each repository publishes test results or measured evidence, so every number in 
 **[Accessibility-Test-Automation-Framework](https://github.com/WolfGung/Accessibility-Test-Automation-Framework)** — an axe-core scan and keyboard-only checks against a small shop served in an accessible mode and in a mode with ten planted WCAG 2.1 AA violations, run in both modes on every push: the scan must find what it can, the keyboard checks the rest, and each violation's detection is established by the tests, not asserted. What neither layer can see goes to a manual checklist. Shows accessibility checks wired into CI with findings mapped to criteria, and honest limits.
 
 **[LLM-Evaluation-Framework](https://github.com/WolfGung/LLM-Evaluation-Framework)** — a support assistant over a small knowledge base and a ticket triage feature, each with two prompt versions, evaluated in layers from cheap to expensive: deterministic rules, reference facts and labels, safety cases against prompt injection and data leaks, repeat-run stability, and an LLM judge that is measured itself
+
+**[Harness-Presentation](https://github.com/WolfGung/harness_presentation)** — a Python agentic harness built around a deterministic state machine (`Goal → Plan → Act → Verify → Replan`) with Pydantic-typed plans, sandboxed file and test tools, context compression for completed steps, and hard guardrails (step, replan, and token budgets). When `pytest` fails in the sandbox, the harness triggers dynamic replanning, marks obsolete tasks as superseded, sanitizes the dependency graph to prevent deadlocks, and persists the single source of truth to `.harness/PLAN.md`, `plan.json`, and `trace.jsonl`. Runs live against free models via OpenRouter or in a deterministic `--demo-mode` verified on every push in GitHub Actions with uploaded run artifacts and a full-screen Rich TUI. Shows how to build a bounded, verifiable autonomous coding loop without losing track of plans or context.
