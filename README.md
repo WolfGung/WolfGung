@@ -12,6 +12,7 @@ Senior SDET: I build test automation for web applications and APIs, and fix test
 | [Accessibility-Test-Automation-Framework](https://github.com/WolfGung/Accessibility-Test-Automation-Framework) | An axe-core scan and keyboard-only checks against a shop in an accessible and a deliberately broken mode, every finding mapped to a WCAG criterion | [Findings and report](https://wolfgung.github.io/Accessibility-Test-Automation-Framework/) |
 | [LLM-Evaluation-Framework](https://github.com/WolfGung/LLM-Evaluation-Framework) | A RAG support assistant and ticket triage evaluated in layers, with an LLM judge measured against human labels and a regression gate in CI | [Results and report](https://wolfgung.github.io/LLM-Evaluation-Framework/) |
 | [Load-Testing-Automation-Framework](https://github.com/WolfGung/Load-Testing-Automation-Framework) | Python and Locust API load tests that identify a catalogue bottleneck and measure its repair under the same workload | [Measurements and report](https://wolfgung.github.io/Load-Testing-Automation-Framework/) |
+| [harness_presentation](https://github.com/WolfGung/harness_presentation) | A Python agentic harness with a Goal → Plan → Act → Verify → Replan loop, dynamic plan revision on pytest failures, and a live TUI dashboard | [CI runs and artifacts](https://github.com/WolfGung/harness_presentation/actions) |
 
 - **Test automation from scratch:** API, browser and end-to-end suites that run in CI on every push.
 - **Fixing what already exists:** flaky tests, slow runs, and suites that need a restart between runs.
@@ -20,10 +21,11 @@ Senior SDET: I build test automation for web applications and APIs, and fix test
 - **API suites from the documents you already have:** an OpenAPI document or a Postman collection turned into a pytest suite that runs in CI.
 - **Testing AI features:** a chatbot or RAG assistant evaluated in CI with rules, reference checks, prompt-injection and data-leak cases, repeat-run stability, and an LLM judge measured against human labels.
 - **Load and performance testing:** API business flows under load, stress, spike and soak workloads, bottleneck diagnosis, measured repairs, and repeatable performance checks.
+- **Agentic harnesses and verification loops:** deterministic state machines around LLMs with structured plans, sandboxed tools, pytest-gated execution, dynamic replanning, and audit traces.
 
 ## Stack
 
-Python, pytest, Playwright, Selenium, httpx, Locust, API load testing, REST API testing, OpenAPI, Postman, axe-core, WCAG 2.1, LLM evaluation (RAG, LLM-as-a-judge), OpenRouter, Pydantic, SQLAlchemy, FastAPI, Docker, GitHub Actions, GitLab CI, Allure.
+Python, pytest, Playwright, Selenium, httpx, Locust, API load testing, REST API testing, OpenAPI, Postman, axe-core, WCAG 2.1, LLM evaluation (RAG, LLM-as-a-judge), agentic workflows, OpenRouter, Pydantic, Rich, SQLAlchemy, FastAPI, Docker, GitHub Actions, GitLab CI, Allure.
 
 Seven years in test automation, mostly in FinTech and payments, e-commerce and marketplaces, cybersecurity, and telecom and VoIP products.
 
@@ -43,16 +45,4 @@ Each repository publishes test results or measured evidence, so every number in 
 
 **[Accessibility-Test-Automation-Framework](https://github.com/WolfGung/Accessibility-Test-Automation-Framework)** — an axe-core scan and keyboard-only checks against a small shop served in an accessible mode and in a mode with ten planted WCAG 2.1 AA violations, run in both modes on every push: the scan must find what it can, the keyboard checks the rest, and each violation's detection is established by the tests, not asserted. What neither layer can see goes to a manual checklist. Shows accessibility checks wired into CI with findings mapped to criteria, and honest limits.
 
-**[LLM-Evaluation-Framework](https://github.com/WolfGung/LLM-Evaluation-Framework)** — a support assistant over a small knowledge base and a ticket triage feature, each with two prompt versions, evaluated in layers from cheap to expensive: deterministic rules, reference facts and labels, safety cases against prompt injection and data leaks, repeat-run stability, and an LLM judge that is measured itself, against blind human labels and for position bias with swapped pairs. A real recording of 706 calls to free models replays in CI, so every run is free and a regression gate fails the build when a prompt or model change makes things worse. Shows how to evaluate LLM features and when an LLM judge can be trusted.
-
-**[Load-Testing-Automation-Framework](https://github.com/WolfGung/Load-Testing-Automation-Framework)** — Python and Locust tests against a local FastAPI shop: browsing and checkout with isolated sessions and carts, response validation, and smoke, load, stress, spike and soak profiles. A measured comparison diagnoses downstream pool contention in the catalogue and checks a batching repair under the same workload. The published report includes per-operation percentiles, throughput, errors, resource charts and raw CSV evidence; configurable thresholds provide a repeatable performance gate. Shows how to find an API bottleneck, measure its repair and hand over tests and evidence a client can reproduce.
-
-## Available for freelance work
-
-Short, well-defined jobs: a test automation framework from scratch, an API test suite for an existing backend (from its OpenAPI document or Postman collection), end-to-end tests for a critical flow, API load and performance testing with bottleneck diagnosis, accessibility testing against WCAG 2.1 AA, testing LLM features such as chatbots and RAG assistants, fixing flaky tests and reducing run time, setting up CI for existing tests, scrapers and data pipelines.
-
-I use AI coding assistants (Claude Code, Codex) to move faster. Design decisions, test design and code review stay with me, and every change ships with tests. With your code and data I follow your policy: if AI tools are not allowed on your project, I don't use them.
-
-Guru profile: https://www.guru.com/freelancers/pavel-zhukov-atum
-
-Time zone: Central European Time (CET/CEST), so my working hours overlap with Central European business hours. I work in writing — a clear task description and a repository link are enough to start.
+**[LLM-Evaluation-Framework](https://github.com/WolfGung/LLM-Evaluation-Framework)** — a support assistant over a small knowledge base and a ticket triage feature, each with two prompt versions, evaluated in layers from cheap to expensive: deterministic rules, reference facts and labels, safety cases against prompt injection and data leaks, repeat-run stability, and an LLM judge that is measured itself
